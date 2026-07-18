@@ -168,3 +168,229 @@ button:disabled {
   font-weight: 600;
   color: var(--color-root);
 }
+
+.home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.home-header {
+  margin-bottom: 24px;
+}
+
+.home-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.75rem;
+  margin: 0 0 8px;
+}
+
+.brand-crown {
+  color: var(--color-root);
+  font-size: 1.25rem;
+}
+
+.home-main {
+  flex: 1;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+}
+
+.empty-illustration {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-root) 0deg 90deg, var(--color-branch) 90deg 180deg, var(--color-neutral) 180deg 270deg, var(--color-root) 270deg 360deg);
+  opacity: 0.2;
+}
+
+.tree-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-neutral);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: var(--tap-min);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.tree-card:active {
+  transform: scale(0.98);
+}
+
+.tree-card-title {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tree-card-description {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  min-height: 56px;
+  min-width: 56px;
+  border-radius: 999px;
+  background: var(--color-root);
+  color: white;
+  box-shadow: 0 4px 12px rgba(128, 178, 19, 0.3);
+  font-weight: 700;
+  padding: 12px 20px;
+}
+
+.fab:active {
+  transform: scale(0.96);
+}
+
+.new-tree-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field input,
+.field textarea {
+  min-height: var(--tap-min);
+  border: 1px solid var(--color-neutral);
+  border-radius: 12px;
+  padding: 12px;
+  font: inherit;
+  background: var(--color-surface);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid var(--color-branch);
+  outline-offset: 2px;
+}
+
+.recorder-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submit-button {
+  width: 100%;
+}
+
+.tree-detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.tree-detail-header {
+  margin-bottom: 8px;
+}
+
+.back-link {
+  background: transparent;
+  color: var(--color-branch);
+  padding: 0;
+  min-width: auto;
+  min-height: var(--tap-min);
+  font-weight: 600;
+}
+
+.tree-description {
+  color: #555;
+  margin: 4px 0 0;
+}
+
+.tree-canvas {
+  flex: 1;
+  min-height: 320px;
+  margin: 0 -16px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-neutral);
+  border-bottom: 1px solid var(--color-neutral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+
+.tree-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 460px;
+}
+
+.tree-edge {
+  stroke: var(--color-branch);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.node-circle {
+  stroke: white;
+  stroke-width: 3;
+  transition: transform 180ms ease;
+}
+
+.node-circle:active {
+  transform: scale(0.92);
+}
+
+.node-label {
+  fill: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.node-playing-ring {
+  fill: none;
+  stroke: var(--color-root);
+  stroke-width: 3;
+  stroke-dasharray: 8 4;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
