@@ -116,6 +116,11 @@ export async function getNode(id: string): Promise<TreeNode | undefined> {
   return db.get('nodes', id)
 }
 
+export async function updateNode(node: TreeNode): Promise<void> {
+  const db = await getDB()
+  await db.put('nodes', node)
+}
+
 export async function getNodesByTree(treeId: string): Promise<TreeNode[]> {
   const db = await getDB()
   const index = db.transaction('nodes').store.index('by-tree')
