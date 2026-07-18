@@ -394,3 +394,110 @@ button:disabled {
     transform: rotate(360deg);
   }
 }
+
+.node-pressing-ring {
+  fill: none;
+  stroke: var(--color-branch);
+  stroke-width: 3;
+  stroke-opacity: 0.5;
+  transform-origin: center;
+  animation: pulse-ring 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    stroke-opacity: 0.3;
+  }
+  to {
+    transform: scale(1.25);
+    stroke-opacity: 0.7;
+  }
+}
+
+.tree-svg {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tree-canvas {
+  overflow: hidden;
+  position: relative;
+}
+
+.node-menu {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-neutral);
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translate(-50%, -110%);
+  min-width: 160px;
+}
+
+.node-menu-item {
+  min-height: var(--tap-min);
+  min-width: auto;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 16px;
+  transition: background 180ms ease;
+}
+
+.node-menu-item:hover,
+.node-menu-item:focus {
+  background: var(--color-neutral);
+}
+
+.node-menu-item:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reply-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+
+.reply-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reply-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.reply-actions button {
+  flex: 1;
+}
+
+.tree-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.05);
+  z-index: 15;
+}
